@@ -75,6 +75,10 @@ describe('GitHub Achievements API', () => {
     await waitOnExecutionContext(ctx);
 
     expect(response.status).toBe(404);
+    expect(response.headers.get('Content-Type')).toBe('application/json;charset=UTF-8');
+    expect(await response.json()).toEqual({
+      error: 'Failed to fetch GitHub achievements: Not Found',
+    });
   });
 
   // 测试缓存功能
