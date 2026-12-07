@@ -23,7 +23,7 @@ const createJsonResponse = (data: any, status = 200, additionalHeaders = {}) =>
 
 // 创建错误响应的辅助函数
 const createErrorResponse = (message: string, status = 500) =>
-  new Response(message, { status, headers: corsHeaders });
+  createJsonResponse({ error: message }, status);
 
 const usageOf = (origin: string): UsageResponse => ({
   description: 'GitHub Achievements API - 获取用户的 GitHub 成就信息',
